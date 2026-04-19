@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrogenová dominance – Výsledek kvízu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --pink:#ed5891;--pink-light:#fce8f3;--pink-pale:#fff5fa;--pink-deep:#c4356d;
+  --dark:#2a1a22;--muted:#7a5a6a;--border:#f0c8de;--white:#ffffff;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+}
+body{font-family:var(--sans);background:var(--pink-pale);color:var(--dark);line-height:1.7;font-size:16px;}
+
+/* HERO */
+.hero{background:var(--white);border-bottom:1px solid var(--border);padding:3rem 1.5rem 2.5rem;text-align:center;}
+.quiz-badge{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);background:var(--pink-light);border:1px solid var(--border);padding:6px 20px;border-radius:100px;margin-bottom:2rem;}
+.hero-result-label{font-size:13px;color:var(--muted);letter-spacing:.05em;margin-bottom:.25rem;}
+.hero-title{font-family:var(--serif);font-size:clamp(42px,8vw,72px);font-weight:300;color:var(--dark);line-height:1.05;margin-bottom:1.25rem;letter-spacing:-.02em;}
+.hero-title em{font-style:italic;color:var(--pink);}
+.hero-subtitle{font-size:clamp(16px,2.5vw,19px);font-weight:300;color:var(--muted);max-width:520px;margin:0 auto 2rem;}
+.cta-btn{display:inline-block;background:var(--pink);color:var(--white);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 40px;border-radius:100px;text-decoration:none;letter-spacing:.02em;border:none;cursor:pointer;transition:background .2s;}
+.cta-btn:hover{background:var(--pink-deep);}
+.cta-subtext{font-size:12px;color:var(--muted);margin-top:.75rem;font-style:italic;}
+
+/* ORNAMENT */
+.ornament{display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:2rem;}
+.ornament-line{width:60px;height:1px;background:var(--border);}
+.ornament-dot{width:6px;height:6px;border-radius:50%;background:var(--pink);opacity:.6;}
+
+/* SECTIONS */
+.section{max-width:680px;margin:0 auto;padding:3rem 1.5rem;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:.75rem;}
+.section-title{font-family:var(--serif);font-size:clamp(28px,5vw,42px);font-weight:300;color:var(--dark);line-height:1.15;margin-bottom:1.5rem;}
+.section-title em{font-style:italic;color:var(--pink);}
+.prose{font-size:16px;color:#4a3040;line-height:1.8;margin-bottom:1.25rem;}
+
+/* CYCLE SVG */
+.cycle-wrap{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:1.5rem 1rem 1rem;margin:2rem 0;overflow:hidden;}
+
+/* SYMPTOMS */
+.symptoms-card{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem;margin:2rem 0;}
+.symptoms-card-title{font-family:var(--serif);font-size:20px;font-weight:400;font-style:italic;color:var(--dark);margin-bottom:1.25rem;}
+.symptom-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;}
+@media(max-width:500px){.symptom-list{grid-template-columns:1fr;}}
+.symptom-list li{font-size:14px;color:#4a3040;padding:.5rem 0 .5rem 1.4rem;position:relative;border-bottom:1px solid var(--pink-light);display:flex;align-items:center;}
+.symptom-list li::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--pink);flex-shrink:0;}
+
+/* URGENCY */
+.urgency-section{background:linear-gradient(135deg,var(--pink-light) 0%,#fff0f7 100%);border:1px solid var(--border);border-radius:20px;padding:2.5rem 2rem;margin:2rem 0;}
+.urgency-title{font-family:var(--serif);font-size:clamp(22px,4vw,32px);font-weight:300;color:var(--dark);line-height:1.2;margin-bottom:1.25rem;}
+.urgency-title em{color:var(--pink);font-style:italic;}
+.worsening-list{list-style:none;margin:1rem 0;}
+.worsening-list li{font-size:15px;color:#4a3040;padding:.6rem 0 .6rem 1.5rem;position:relative;border-bottom:1px solid rgba(237,88,145,.12);}
+.worsening-list li::before{content:'→';position:absolute;left:0;color:var(--pink);font-size:13px;top:.65rem;}
+
+/* MOMENT BOX */
+.moment-box{background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem;margin:2rem 0;text-align:center;}
+.moment-quote{font-family:var(--serif);font-size:clamp(20px,3.5vw,28px);font-weight:300;font-style:italic;color:var(--dark);line-height:1.4;margin-bottom:.75rem;}
+.moment-quote em{color:var(--pink);}
+.moment-sub{font-size:14px;color:var(--muted);}
+
+/* COURSE */
+.course-section{background:var(--white);border:1px solid var(--border);border-radius:24px;overflow:hidden;margin:2.5rem 0;}
+.course-header{background:var(--pink);padding:2.5rem 2rem 2rem;color:var(--white);text-align:center;}
+.course-eyebrow{font-size:11px;letter-spacing:.15em;text-transform:uppercase;opacity:.85;margin-bottom:.75rem;}
+.course-title{font-family:var(--serif);font-size:clamp(26px,5vw,42px);font-weight:300;line-height:1.1;margin-bottom:.75rem;}
+.course-price-old{font-size:14px;opacity:.7;text-decoration:line-through;margin-bottom:.25rem;}
+.course-price{font-family:var(--serif);font-size:48px;font-weight:600;line-height:1;margin-bottom:.5rem;}
+.course-price-note{font-size:13px;opacity:.85;font-style:italic;}
+.course-body{padding:2rem;}
+.lessons-list{list-style:none;margin-bottom:1.5rem;}
+.lessons-list li{display:flex;align-items:flex-start;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--pink-light);}
+.lesson-num{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--pink);line-height:1;min-width:28px;margin-top:2px;}
+.lesson-title{font-weight:500;color:var(--dark);margin-bottom:.15rem;font-size:15px;}
+.lesson-desc{font-size:14px;color:var(--muted);}
+.bonuses{background:var(--pink-light);border-radius:14px;padding:1.5rem;margin:1.5rem 0;}
+.bonuses-title{font-family:var(--serif);font-size:18px;font-weight:400;font-style:italic;color:var(--dark);margin-bottom:1rem;}
+.bonus-item{font-size:14px;color:#4a3040;padding:.4rem 0 .4rem 1.25rem;position:relative;}
+.bonus-item::before{content:'✦';position:absolute;left:0;color:var(--pink);font-size:10px;top:.5rem;}
+.course-cta-wrap{text-align:center;padding:1.5rem 0 .5rem;}
+.safety-badges{display:flex;justify-content:center;gap:1.5rem;flex-wrap:wrap;margin-top:1rem;}
+.safety-badge{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:.4rem;}
+.safety-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pink);opacity:.5;flex-shrink:0;}
+
+/* ABOUT */
+.about-section{background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 1.5rem;}
+.about-inner{max-width:680px;margin:0 auto;}
+.about-label{font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--pink);margin-bottom:1rem;}
+.about-name{font-family:var(--serif);font-size:clamp(28px,5vw,40px);font-weight:300;margin-bottom:.5rem;}
+.about-credentials{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:1.5rem;line-height:1.6;}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:2rem 0;}
+.testimonial{background:var(--pink-light);border-radius:16px;padding:1.25rem;border:1px solid var(--border);}
+.testimonial-text{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--dark);line-height:1.6;margin-bottom:.75rem;}
+.testimonial-author{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:.05em;}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border);padding:1.25rem 0;}
+.faq-q{font-family:var(--serif);font-size:18px;font-weight:400;color:var(--dark);margin-bottom:.5rem;}
+.faq-a{font-size:15px;color:var(--muted);line-height:1.7;}
+
+/* FINAL CTA */
+.final-cta{background:var(--dark);color:var(--white);text-align:center;padding:4rem 1.5rem;}
+.final-cta-title{font-family:var(--serif);font-size:clamp(32px,6vw,56px);font-weight:300;line-height:1.1;margin-bottom:1rem;}
+.final-cta-title em{color:var(--pink);font-style:italic;}
+.final-cta-sub{font-size:15px;opacity:.65;margin-bottom:2.5rem;max-width:460px;margin-left:auto;margin-right:auto;}
+.cta-btn-light{display:inline-block;background:var(--white);color:var(--pink);font-family:var(--sans);font-size:15px;font-weight:500;padding:16px 40px;border-radius:100px;text-decoration:none;border:none;cursor:pointer;}
+.cta-btn-light:hover{opacity:.92;}
+.ps-text{font-size:13px;opacity:.5;margin-top:2rem;font-style:italic;max-width:480px;margin-left:auto;margin-right:auto;}
+
+footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.06);text-align:center;padding:1.5rem;color:rgba(255,255,255,.3);font-size:12px;}
+footer a{color:rgba(255,255,255,.4);text-decoration:none;}
+footer a:hover{color:var(--pink);}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="quiz-badge">Výsledek tvého kvízu</div>
+  <p class="hero-result-label">Tvůj hormonální profil ukazuje na</p>
+  <h1 class="hero-title"><em>Estrogenovou</em><br>dominanci</h1>
+  <p class="hero-subtitle">Tohle vysvětluje, proč se týden před menstruací necítíš sama sebou.</p>
+  <a href="https://www.zenskacyklicnost.com/ceny/payment/eyJpbnRlZ3JhdGlvbkRhdGEiOnt9LCJwbGFuSWQiOiI3MmQ3NjhiNC1jZWRkLTQxODItOTBiNS02OTMzOTMzODc0MjQiLCJjaGVja291dEZsb3dJZCI6IjI4OWU2YTBmLWEyZDUtNDdhOS05M2JhLTRkNGVlNjg3ZTc3NCJ9" class="cta-btn">Chci videonávod za 297 Kč</a>
+  <p class="cta-subtext">Jen pro tebe, jako ženu která vyplnila kvíz · Normálně 997 Kč</p>
+</section>
+
+<!-- CO TO ZNAMENÁ -->
+<div class="section">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Co to znamená</p>
+  <h2 class="section-title">Estrogen a progesteron<br>jako <em>dvě vlny</em></h2>
+  <p class="prose">Ve zdravém cyklu se estrogen a progesteron střídají v krásném rytmu. Estrogen ti dává energii v první polovině, progesteron tě pak zklidní a připraví na druhou.</p>
+  <p class="prose">Jenže u tebe teď progesteron nestačí estrogen vyvažovat. A tahle nerovnováha umí udělat z luteální fáze emoční i fyzickou jízdu.</p>
+
+  <!-- CYCLE ILLUSTRATION – pouze růžové křivky -->
+  <div class="cycle-wrap">
+    <svg width="100%" viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg">
+      <style>
+        .sl{font-family:system-ui,sans-serif;}
+        .lp{fill:#ed5891;} .lm{fill:#9a7080;}
+      </style>
+
+      <rect x="0" y="30" width="118" height="210" fill="#fce8f3" opacity="0.5"/>
+      <rect x="118" y="30" width="152" height="210" fill="#fdf3f8" opacity="0.5"/>
+      <rect x="270" y="30" width="76" height="210" fill="#fce8f3" opacity="0.5"/>
+      <rect x="346" y="30" width="254" height="210" fill="#ffeef6" opacity="0.6"/>
+
+      <text x="59" y="22" text-anchor="middle" class="sl lm" font-size="10" letter-spacing="0.07em">MENSTRUACE</text>
+      <text x="194" y="22" text-anchor="middle" class="sl lm" font-size="10" letter-spacing="0.07em">FOLIKULÁRNÍ</text>
+      <text x="308" y="22" text-anchor="middle" class="sl lm" font-size="10" letter-spacing="0.07em">OVULACE</text>
+      <text x="473" y="22" text-anchor="middle" class="sl lp" font-size="10" font-weight="600" letter-spacing="0.07em">LUTEÁLNÍ FÁZE</text>
+
+      <line x1="118" y1="28" x2="118" y2="240" stroke="#f0c8de" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="270" y1="28" x2="270" y2="240" stroke="#f0c8de" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="346" y1="28" x2="346" y2="240" stroke="#f0c8de" stroke-width="1" stroke-dasharray="4,3"/>
+      <line x1="8" y1="240" x2="600" y2="240" stroke="#e8c4d8" stroke-width="1"/>
+
+      <!-- estrogen: velký kopec před ovulací, pak drží výš v luteální -->
+      <path d="M8,228 C20,226 35,222 52,218 C70,214 90,208 108,200
+               C112,196 115,190 120,178 C134,152 158,110 194,84
+               C214,70 238,63 264,67 C274,69 282,74 292,66
+               C300,58 306,49 312,66 C320,78 334,98 360,113
+               C384,126 412,136 438,143 C460,149 482,147 508,143
+               C530,139 558,138 600,141"
+            fill="none" stroke="#ed5891" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- progesteron: nízko až po ovulaci, pak zůstává nízko = dominance -->
+      <path d="M8,235 C35,235 75,235 108,235 C112,235 115,235 120,235
+               C148,234 178,233 210,232 C242,231 260,230 270,230
+               C284,229 296,228 308,227 C320,224 335,220 352,218
+               C370,216 390,218 414,222 C438,226 464,231 494,235
+               C520,238 552,240 600,241"
+            fill="none" stroke="#ed5891" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,3" opacity="0.6"/>
+
+      <!-- ovulace bod -->
+      <circle cx="308" cy="49" r="4" fill="#ed5891"/>
+      <line x1="308" y1="45" x2="308" y2="28" stroke="#ed5891" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>
+      <text x="308" y="43" text-anchor="middle" class="sl lp" font-size="10" font-weight="500">ovulace</text>
+
+      <!-- rámeček estrogenová dominance -->
+      <rect x="14" y="40" width="98" height="40" rx="8" fill="white" stroke="#f0c8de" stroke-width="1"/>
+      <text x="63" y="57" text-anchor="middle" font-family="Georgia,serif" fill="#ed5891" font-size="11" font-style="italic">Estrogenová</text>
+      <text x="63" y="73" text-anchor="middle" font-family="Georgia,serif" fill="#ed5891" font-size="11" font-style="italic">dominance</text>
+
+      <!-- dny -->
+      <text x="59" y="260" text-anchor="middle" class="sl lp" font-size="10">Den 1–5</text>
+      <text x="194" y="260" text-anchor="middle" class="sl lm" font-size="10">Den 6–13</text>
+      <text x="308" y="260" text-anchor="middle" class="sl lp" font-size="10">Den 14</text>
+      <text x="473" y="260" text-anchor="middle" class="sl lm" font-size="10">Den 15–28</text>
+
+      <!-- legenda -->
+      <rect x="130" y="278" width="14" height="2.5" rx="1" fill="#ed5891"/>
+      <text x="148" y="285" class="sl" fill="#2a1a22" font-size="10">Estrogen</text>
+      <line x1="230" y1="279" x2="244" y2="279" stroke="#ed5891" stroke-width="2.5" stroke-dasharray="4,2" opacity="0.6"/>
+      <text x="248" y="285" class="sl lm" font-size="10">Progesteron (oslabený)</text>
+    </svg>
+  </div>
+
+  <div class="symptoms-card">
+    <p class="symptoms-card-title">Tělo ti to dává najevo takto:</p>
+    <ul class="symptom-list">
+      <li>Týden před menstruací nejsi sama sebou</li>
+      <li>Emoce na houpačce, úzkost</li>
+      <li>Prsa nateklá a citlivá na dotek</li>
+      <li>Večer vypadáš jako v 5. měsíci</li>
+      <li>Špinění před nebo uprostřed cyklu</li>
+      <li>Pocit, že to „není normální"</li>
+    </ul>
+  </div>
+  <p class="prose" style="font-style:italic;color:var(--pink);">A máš pravdu. Není.</p>
+</div>
+
+<!-- URGENCY -->
+<div style="background:var(--white);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div class="section">
+  <div class="urgency-section">
+    <h2 class="urgency-title">Proč to řešit teď,<br>a ne <em>„až někdy"</em></h2>
+    <p class="prose">Autopilot se nezastaví sám. Čím déle čekáš, tím víc se nůžky rozevírají.</p>
+    <ul class="worsening-list">
+      <li>PMS bude silnější – víc úzkostí, víc emočních propadů</li>
+      <li>Nafouknutost a únava budou narůstat</li>
+      <li>Ovulace se bude posouvat nebo mizet</li>
+      <li>Přidá se horší pleť, padání vlasů, nižší libido</li>
+    </ul>
+    <p class="prose" style="margin-top:1.25rem;">Tohle není fáze. Není to „jen náročné období". To jen tvé tělo volá o pomoc.</p>
+  </div>
+
+  <div class="moment-box">
+    <p class="moment-quote">Kvíz vyplňuješ, protože to bereš vážně.<br><em>Tenhle moment je vzácný – využij ho.</em></p>
+    <p class="moment-sub">Jednou za čas se zastavíš a řekneš si: chci to změnit. Teď jsi tady.</p>
+  </div>
+</div>
+</div>
+
+<!-- KURZ -->
+<div class="section" id="kurzik">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Mini videonávod</p>
+  <h2 class="section-title">30 dní k hormonální<br><em>rovnováze</em></h2>
+  <p class="prose">Pět lekcí v jednom videu + workbook, který tě provede celým měsícem. Konkrétní plán – ne další teorie. S ohledem na tvůj nervový systém a reálný život.</p>
+
+  <div class="course-section">
+    <div class="course-header">
+      <p class="course-eyebrow">Videonávod · Okamžitý přístup</p>
+      <h3 class="course-title">30 dní k hormonální rovnováze</h3>
+      <p class="course-price-old">Normálně 997 Kč</p>
+      <p class="course-price">297 Kč</p>
+      <p class="course-price-note">Jen pro tebe, jako ženu která přišla přes kvíz</p>
+    </div>
+    <div class="course-body">
+      <ul class="lessons-list">
+        <li><span class="lesson-num">1</span><div><p class="lesson-title">Diagnostika – kde přesně teď jsi</p><p class="lesson-desc">Hloubkový test symptomů. Konečně budeš vědět, co se děje.</p></div></li>
+        <li><span class="lesson-num">2</span><div><p class="lesson-title">Ovulace – tvůj klíč k progesteronu</p><p class="lesson-desc">Bez ovulace není progesteron. Naučím tě to ověřit jednoduše.</p></div></li>
+        <li><span class="lesson-num">3</span><div><p class="lesson-title">Tvoje hormonální mapa – 4 scénáře</p><p class="lesson-desc">Přesná mapa symptomů. Uvidíš, kde se nacházíš a co je tvůj první krok.</p></div></li>
+        <li><span class="lesson-num">4</span><div><p class="lesson-title">Akční plán – 4 týdny krok za krokem</p><p class="lesson-desc">Stabilizace, podpora odtoku estrogenu, klid nervového systému. Zvládnutelně.</p></div></li>
+        <li><span class="lesson-num">5</span><div><p class="lesson-title">Suplementy a další kroky</p><p class="lesson-desc">Co má smysl, kdy – a hlavně kdy jít do individuální podpory.</p></div></li>
+      </ul>
+      <div class="bonuses">
+        <p class="bonuses-title">Co dostaneš navíc</p>
+        <div class="bonus-item">Workbook s trackerem na celý cyklus</div>
+        <div class="bonus-item">Laboratorní checklist – co si nechat změřit a kdy</div>
+        <div class="bonus-item">Seznam červených vlajek – kdy je čas na gynekologa</div>
+        <div class="bonus-item">Okamžitý přístup · Doručení na email do 5 minut</div>
+      </div>
+      <div class="course-cta-wrap">
+        <a href="https://www.zenskacyklicnost.com/ceny/payment/eyJpbnRlZ3JhdGlvbkRhdGEiOnt9LCJwbGFuSWQiOiI3MmQ3NjhiNC1jZWRkLTQxODItOTBiNS02OTMzOTMzODc0MjQiLCJjaGVja291dEZsb3dJZCI6IjI4OWU2YTBmLWEyZDUtNDdhOS05M2JhLTRkNGVlNjg3ZTc3NCJ9" class="cta-btn">Ano, chci videonávod za 297 Kč</a>
+        <div class="safety-badges">
+          <span class="safety-badge">Bezpečná platba</span>
+          <span class="safety-badge">Okamžitý přístup</span>
+          <span class="safety-badge">Doručení na email</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- O MNĚ -->
+<section class="about-section">
+  <div class="about-inner">
+    <p class="about-label">Kdo tě tím provede</p>
+    <h2 class="about-name">Zdeňka Svobodová</h2>
+    <p class="about-credentials">Holistická koučka pro hormonální zdraví · Psychoneuroimunologie (IMH-C)<br>Certifikovaná brain-based koučka (ICF) · Poradkyně pro symptotermální metodu</p>
+    <p class="prose">Kombinuju vědu, ženskou cykličnost, výživu a praxi. Věci vysvětluju jednoduše – aby ses ve svém těle konečně vyznala.</p>
+    <p class="prose">Mám za sebou 200+ individuálních koučinků a vlastní zkušenost po vysazení hormonální antikoncepce. Vím, jaké to je, když ti někdo řekne „to je normální" – a ty cítíš, že není.</p>
+    <p class="prose" style="font-style:italic;color:var(--pink);">Neřeším jen symptomy. Jdu po tom, z čeho vznikají.</p>
+    <div class="testimonials">
+      <div class="testimonial"><p class="testimonial-text">„Srovnání cyklu a spánku. Výrazně snížená bolestivost při menstruaci. Je to ohromná změna."</p><p class="testimonial-author">— Barbora K.</p></div>
+      <div class="testimonial"><p class="testimonial-text">„Mírnější příznaky PMS, větší kontrola nad emocemi a chutěmi. Méně bolestivá menstruace."</p><p class="testimonial-author">— Alena B.</p></div>
+      <div class="testimonial"><p class="testimonial-text">„Špinění před ms se zkrátilo max na 2 dny, cítím mnohem víc energie po celý měsíc."</p><p class="testimonial-author">— Adéla K.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="section">
+  <div class="ornament"><div class="ornament-line"></div><div class="ornament-dot"></div><div class="ornament-line"></div></div>
+  <p class="section-label">Nejčastější otázky</p>
+  <h2 class="section-title">Mám na to <em>čas a energii?</em></h2>
+  <div class="faq-item"><p class="faq-q">Jak dlouho mi to zabere denně?</p><p class="faq-a">Každý týden si přidáš jeden návyk. Týden 1 je o snídani, týden 2 o trávení, týden 3 o 10 minutách klidu, týden 4 o dvou změnách v domácnosti. Krok za krokem.</p></div>
+  <div class="faq-item"><p class="faq-q">Co když mám děti a nemám čas?</p><p class="faq-a">Proto je to rozdělené po týdnech. Snídani dáváš tak jako tak. 10 minut může být procházka s kočárkem. Tracker vyplníš večer za 2 minuty.</p></div>
+  <div class="faq-item"><p class="faq-q">Musím změnit celou stravu najednou?</p><p class="faq-a">Ne. První týden začneš jen se snídaní a kávou až po jídle. Postupné, udržitelné – ne další věc, která tě stresuje.</p></div>
+  <div class="faq-item"><p class="faq-q">Jak rychle uvidím výsledky?</p><p class="faq-a">První úlevu často během 1–2 týdnů. Větší změny během 1–2 cyklů – hormony potřebují čas, ale tělo umí překvapit.</p></div>
+  <div class="faq-item"><p class="faq-q">Jak poznám, který ze 4 scénářů je můj?</p><p class="faq-a">V Lekci 3 dostaneš mapu všech 4 scénářů a první 3 kroky pro každý z nich. Uvidíš přesně, kde se nacházíš.</p></div>
+</div>
+
+<!-- FINÁLNÍ CTA -->
+<section class="final-cta">
+  <h2 class="final-cta-title">Změna nezačne,<br>dokud neuděláš <em>první krok.</em></h2>
+  <p class="final-cta-sub">Vyplnila jsi kvíz. Věnovala jsi tomu čas. To pro mě znamená, že to bereš vážně.</p>
+  <a href="https://www.zenskacyklicnost.com/ceny/payment/eyJpbnRlZ3JhdGlvbkRhdGEiOnt9LCJwbGFuSWQiOiI3MmQ3NjhiNC1jZWRkLTQxODItOTBiNS02OTMzOTMzODc0MjQiLCJjaGVja291dEZsb3dJZCI6IjI4OWU2YTBmLWEyZDUtNDdhOS05M2JhLTRkNGVlNjg3ZTc3NCJ9" class="cta-btn-light">Ano, chci videonávod za 297 Kč</a>
+  <p class="ps-text">P.S. Problém není v tobě. Problém je, že tě nikdo nenaučil, jak s tělem spolupracovat. Tohle je tvoje šance to změnit.</p>
+</section>
+
+<footer>
+  © 2025 Ženská Cykličnost · Všechna práva vyhrazena ·
+  <a href="#">Ochrana osobních údajů</a> · <a href="#">Obchodní podmínky</a> · <a href="#">Kontakt</a>
+</footer>
+
+</body>
+</html>
